@@ -82,20 +82,27 @@ let color_variables = [
 ]
 
 window.addEventListener('load',function(){
+    /* This block is meant to tie color pickers directly to the CSS variables
+    /* above it. It creates the picker and then the corresponding event
+    /* listener which changes the page CSS. */
     let parent = document.getElementById('pickers');
-    let pickers = []
+    /* The 5 lines below manually add a picker, and work as expected. */
+    parent.innerHTML = "<input type=color id='--mainBgColor' />"
+    let picker = document.getElementById("--mainBgColor");
+    picker.addEventListener("input", (event) => {
+        document.documentElement.style.setProperty("--mainBgColor", event.target.value);
+    });
+    /* The 8 lines before do the same thing, but looping through
+    /* color_variables. This doesn't throw any errors, makes all of the
+    /* pickers, and does not correctly link them. */
+    /* let pickers = []
     for (let i = 0; i < color_variables.length; i++) {
         parent.innerHTML = parent.innerHTML + "<input type=color id='" + color_variables[i] + "' />"
         pickers.push(document.getElementById(color_variables[i]));
         pickers[i].addEventListener("input", (event) => {
             document.documentElement.style.setProperty(color_variables[i], event.target.value);
         });
-    };
-    /* parent.innerHTML = "<input type=color id='--mainBgColor' />"
-    let picker = document.getElementById("--mainBgColor");
-    picker.addEventListener("input", (event) => {
-        document.documentElement.style.setProperty("--mainBgColor", event.target.value);
-    }); */
+    }; */
 })
 
 /*
