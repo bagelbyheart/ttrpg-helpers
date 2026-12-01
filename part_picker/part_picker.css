@@ -3,6 +3,7 @@
     font-size: medium;
     --mainBgColor: white;
     --cardBgColor: lightblue;
+    --mainTextColor: black;
     --cardBorderColor: black;
     --cardFontColor: black;
     --headerBorderColor: black;
@@ -23,6 +24,7 @@ body {
     background: var(--mainBgColor);
     width: 40em;
     margin: auto;
+    color: var(--mainTextColor);
   }
 
 @media screen and (max-width:640px) {
