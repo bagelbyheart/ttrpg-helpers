@@ -10,10 +10,6 @@
     --headerFontColor: black;
   }
 
-
-/* document.documentElement.style.setProperty("--cardFontColor", "green");  */
-
-
 * {
     /* border:solid 1px violet; /* debugging */
     text-align:left;
