@@ -1,13 +1,12 @@
 :root {
     font-family: sans-serif;
     font-size: medium;
-    --mainBgColor: white;
-    --cardBgColor: lightblue;
-    --mainTextColor: black;
-    --cardBorderColor: black;
-    --cardFontColor: black;
-    --headerBorderColor: black;
-    --headerFontColor: black;
+    --themeBg: white;
+    --themeFg: black;
+    --themeAc: orange;
+    --themeNu: lightblue;
+    --themeBa: lightcoral;
+    --themeGo: lightgreen;
   }
 
 * {
@@ -17,10 +16,10 @@
 }
 
 body {
-    background: var(--mainBgColor);
+    background: var(--themeBg);
     width: 40em;
     margin: auto;
-    color: var(--mainTextColor);
+    color: var(--themeFg);
   }
 
 @media screen and (max-width:640px) {
@@ -31,10 +30,14 @@ body {
 }
 
 * h1, h2, h3, h4, h5 {
-  color: var(--headerFontColor);
+  color: var(--themeFg);
   padding-left: 0.25em;
-  border-left: solid 0.25em var(--headerBorderColor);
-  border-bottom: solid 0.01em var(--headerBorderColor);
+  border-left: solid 0.25em var(--themeAc);
+  border-bottom: solid 0.01em var(--themeAc);
+}
+
+a {
+  color: var(--themeAc)
 }
 
 div {
@@ -42,9 +45,9 @@ div {
 }
 
 .card {
-  border: thin solid var(--cardBorderColor);
-  background: var(--cardBgColor);
-  color: var(--cardFontColor);
+  border: thin solid var(--themeAc);
+  background: var(--themeNu);
+  color: var(--themeFg);
   text-align: center;
   transition: opacity 0.5s;
   display: table;

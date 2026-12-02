@@ -21,13 +21,13 @@ GREEN
 
 let results = {
   '-4': {
-    'color': 'lightcoral',
+    'color': 'var(--themeBa)',
     'short': 'Awful',
     'text': [ "Sometimes everything comes crashing down"],
     'photo': []
   },
   '-3': {
-    'color': 'lightcoral',
+    'color': 'var(--themeBa)',
     'short': 'Terrible',
     'text': [
       "The important thing is to get back up",
@@ -36,7 +36,7 @@ let results = {
     'photo': []
   },
   '-2': {
-    'color': 'lightcoral',
+    'color': 'var(--themeBa)',
     'short': "Bad",
     'text': [
       "Oof, that looks like it hurts",
@@ -47,7 +47,7 @@ let results = {
     'photo': []
   },
   '-1': {
-    'color': 'lightblue',
+    'color': 'var(--themeNu)',
     'short': 'Poor',
     'text': [
       "Getting there",
@@ -60,7 +60,7 @@ let results = {
     'photo': []
   },
   '0': {
-    'color': 'lightblue',
+    'color': 'var(--themeNu)',
     'short': "Mediocre",
     'text': [
       "There is a zen in the middle",
@@ -74,7 +74,7 @@ let results = {
     'photo': []
   },
   '1': {
-    'color': 'lightblue',
+    'color': 'var(--themeNu)',
     'short': 'Average',
     'text': [
       "One step after another; that's how you get someplace",
@@ -86,7 +86,7 @@ let results = {
     'photo': []
   },
   '2': {
-    'color': 'lightgreen',
+    'color': 'var(--themeGo)',
     'short': 'Fair',
     'text': [
       "Practice makes perfect ya know",
@@ -97,7 +97,7 @@ let results = {
     'photo': []
   },
   '3': {
-    'color': 'lightgreen',
+    'color': 'var(--themeGo)',
     'short': "Good",
     'text': [
       "I can stand on the head of a pin as well",
@@ -106,7 +106,7 @@ let results = {
     'photo': []
   },
   '4': {
-    'color': 'lightgreen',
+    'color': 'var(--themeGo)',
     'short': "Great",
     'text': [ "Throughout Heaven and Earth, I alone am the honored one"],
     'photo': []
