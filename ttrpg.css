@@ -1,23 +1,24 @@
 :root {
     font-family: sans-serif;
-    font-size: medium;
+    font-size: 1rem;
     --themeBg: white;
     --themeFg: black;
     --themeAc: orange;
     --themeNu: lightblue;
     --themeBa: lightcoral;
     --themeGo: lightgreen;
+    --themeFont: 'fira sans';
   }
 
 * {
     /* border:solid 1px violet; /* debugging */
     text-align:left;
-    font-family:'fira sans';
+    font-family: var(--themeFont);
 }
 
 body {
     background: var(--themeBg);
-    width: 40em;
+    width: 40rem;
     margin: auto;
     color: var(--themeFg);
   }
@@ -31,9 +32,9 @@ body {
 
 * h1, h2, h3, h4, h5 {
   color: var(--themeFg);
-  padding-left: 0.25em;
-  border-left: solid 0.25em var(--themeAc);
-  border-bottom: solid 0.01em var(--themeAc);
+  padding-left: 0.25rem;
+  border-left: solid 0.25rem var(--themeAc);
+  border-bottom: solid 0.01rem var(--themeAc);
 }
 
 a {
@@ -51,9 +52,9 @@ div {
   text-align: center;
   transition: opacity 0.5s;
   display: table;
-  width: 16em;
-  height: 24em;
-  border-radius: 1em;
+  width: 16rem;
+  height: 24rem;
+  border-radius: 1rem;
   margin: auto;
   position: relative;
 }
@@ -64,12 +65,12 @@ div {
 }
 
 #result {
-  font-size: 2.5em;
+  font-size: 3rem;
 }
 
 #flavor {
-  font-size: 1.0em;
-  margin: 1em;
+  font-size: 1.0rem;
+  margin: 1rem;
   display: block;
   position: absolute;
   bottom: 0;

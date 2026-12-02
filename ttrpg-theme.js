@@ -26,6 +26,61 @@ function getCookie(name) {
 }
 
 
+function httpGet(theUrl)
+{
+    var xmlHttp = new XMLHttpRequest();
+    xmlHttp.open( "GET", theUrl, false ); // false for synchronous request
+    try {
+      xmlHttp.send( null );
+      return xmlHttp.responseText;
+    } catch (e) {
+      return null
+    }
+}
+
+
+function change_font(font_name) {
+      url_string = "https://fonts.googleapis.com/css?family=" + font_name
+      if (httpGet(url_string)) {
+            import_string = "@import url('" + url_string + "');"
+            new_font = document.createElement('style')
+            new_font.innerHTML = import_string
+            document.head.appendChild(new_font)
+            document.documentElement.style.setProperty('--themeFont', "'" + font_name + "'")
+      } else {
+            return null
+      }
+}
+
+
+async function theme_font() {
+    new_font = document.getElementById('--themeFont').value
+    change_font(new_font)
+}
+
+
+async function change_size(amount) {
+    elements = document.getElementsByTagName('*')
+    p_elements = []
+    for (i=0; i < elements.length; i++) {
+        element = elements[i]
+        if (element.tagName == "HTML") {
+            console.log('skipping html')
+        } else if (element.tagName == "BODY") {
+            console.log('skipping body')
+        } else {
+            current_size = window.getComputedStyle(element)['fontSize'].slice(0, -2)
+            new_size = current_size * amount
+            p_elements.push([element, new_size])
+        }
+    }
+    for (i=0; i < p_elements.length; i++) {
+        p_elements[i][0].style.setProperty('font-size', p_elements[i][1] + 'px')
+    }
+}
+
+
+
 window.addEventListener('load',function(){
     /* This block is meant to tie color pickers directly to the CSS variables
     /* above it. It creates the picker and then the corresponding event
@@ -63,6 +118,24 @@ window.addEventListener('load',function(){
             document.documentElement.style.setProperty(color_variables[i][0], event.target.value)
         });
     };
+    let font_input = document.createElement('input')
+    if (getCookie('--themeFont')) {
+        in_value = getCookie('--themeFont')
+        document.documentElement.style.setProperty('--themeFont', in_value)
+    } else {
+        in_value = rootStyles.getPropertyValue('--themeFont')
+        document.documentElement.style.setProperty('--themeFont', in_value)
+    }
+    font_input.setAttribute('id', '--themeFont')
+    font_input.setAttribute('value', in_value)
+    parent.appendChild(font_input)
+    let font_button = document.createElement('input')
+    font_button.setAttribute('type', 'button')
+    font_button.setAttribute('value', 'set font')
+    font_button.setAttribute('onclick', 'theme_font()')
+    parent.appendChild(font_button)
+    theme_font()
+    parent.append(document.createElement('br'))
     let save_button = document.createElement('input')
     save_button.setAttribute('type', 'button')
     save_button.setAttribute('value', 'save')
@@ -81,6 +154,8 @@ async function save_theme() {
         c_value = document.getElementById(color_variables[i][0]).value
         setCookie(color_variables[i][0], c_value, 3650)
     }
+    c_value = document.getElementById('--themeFont').value
+    setCookie('--themeFont', c_value, 3650)
 }
 
 
@@ -88,4 +163,5 @@ async function reset_theme() {
     for (let i = 0; i < color_variables.length; i++) {
         cookieStore.delete(color_variables[i][0])
     }
+    cookieStore.delete('--themeFont')
 }
