@@ -30,14 +30,14 @@ function part_picker() {
     switch (true) {
         case (result <=  4): { part = 'Brain';      break }
         case (result <=  5): { part = 'Head';       break }
-        case (result <=  6): { part = 'Shield';     break }
+        case (result <=  6): { part = 'Shield Arm'; break }
         case (result <=  7): {
             if (dice_roller(2) == 1) {
                                part = 'Right Hand'; break }
             else {
                                part = 'Left Hand';  break }
         }
-        case (result <=  8): { part = 'Weapon';     break }
+        case (result <=  8): { part = 'Weapon Arm'; break }
         case (result <= 11): { part = 'Body';       break }
         case (result <= 12): { part = 'Far Leg';    break }
         case (result <= 14): { part = 'Near Leg';   break }
