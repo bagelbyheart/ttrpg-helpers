@@ -87,7 +87,7 @@ window.addEventListener('load',function(){
     /* listener which changes the page CSS. */
     container = document.createElement('div')
     header = document.createElement('h2')
-    header.innerHTML = 'Theme'
+    header.innerHTML = '<span id="picker_toggle" onclick="toggle_pickers()">v</span> Theme'
     paragraph = document.createElement('p')
     paragraph.setAttribute('id', 'pickers')
     container.appendChild(header)
@@ -164,4 +164,17 @@ async function reset_theme() {
         cookieStore.delete(color_variables[i][0])
     }
     cookieStore.delete('--themeFont')
+}
+
+
+async function toggle_pickers() {
+    p_display = getComputedStyle(pickers).display
+    p_button = document.getElementById('picker_toggle')
+    if (p_display != 'none') {
+        pickers.style['display'] = 'none'
+        p_button.innerHTML = '>'
+    } else {
+        pickers.style['display'] = 'block'
+        p_button.innerHTML = 'v'
+    }
 }
