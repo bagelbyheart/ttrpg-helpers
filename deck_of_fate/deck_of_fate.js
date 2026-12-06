@@ -1,5 +1,5 @@
 let result = null;
-let previous = '';
+let previous = [];
 let out_text = '';
 let target = document.getElementsByClassName("card");
 
@@ -126,10 +126,34 @@ function fudgeRoll() {
   return Math.floor( Math.random() * 3) - 1
 }
 
+function build_previous() {
+  if (previous.length >= 6) {
+    previous.shift()
+    build_previous()
+  } else {
+    var target = document.getElementById('previous')
+    previous_table = document.createElement('table')
+    previous_table.setAttribute('id', 'previous_table')
+    previous_table.innerHTML = '<tr><th>Result</th><th>Flavor</th></tr>'
+    for (let i=previous.length-1; i >= 0; i--) {
+      var previous_row = document.createElement('tr')
+      console.log(i)
+      previous_row.innerHTML = '<td>' + previous[i][0] + "</td><td>" + previous[i][1] + "</td>"
+      previous_table.getElementsByTagName('tbody')[0].appendChild(previous_row)
+    }
+    if (document.getElementById('previous_table')) {
+      target.removeChild(document.getElementById('previous_table'))
+    }
+    target.appendChild(previous_table)
+  }
+}
+
 async function fullRoll() {
   let rolls = [fudgeRoll(),fudgeRoll(),fudgeRoll(),fudgeRoll()];
   if (result != null) {
-    previous = result + "<br />" + previous;
+    //build_previous()
+    previous.push([print_result, out_text])
+    //previous = "<tr><td>" + print_result + "</td><td>" + out_text + "</td></tr>" + previous
     result = 0;
     target[0].style.opacity = '0';
     await delay(750);
@@ -138,14 +162,18 @@ async function fullRoll() {
     let roll = rolls[i];
     result = result + roll;
   }
-  document.getElementById("result").innerHTML = result;
   if (results[result]['text'].length > 0){
 	  out_text = results[result]['text'][randKey(results[result]['text'].length)];
   } else {
 	  out_text = results[result]['short'];
   }
+  if (result > 0 ) { print_result = "+" + result }
+  else if (result === 0 ) { print_result = "~" + result }
+  else { print_result = result }
+  document.getElementById("result").innerHTML = print_result;
   document.getElementById("flavor").innerHTML = out_text;
-  document.getElementById("previous").innerHTML = previous;
+  build_previous()
+  //document.getElementById("previous").appendChild = previous;
   target[0].style.opacity = '1';
   target[0].style.background = results[result]['color'];
 }
