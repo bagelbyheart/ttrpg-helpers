@@ -59,6 +59,12 @@ async function theme_font() {
 }
 
 
+async function theme_size() {
+    new_size = document.getElementById('--themeSize').value
+    document.documentElement.style.setProperty('--themeSize', new_size)
+}
+
+
 async function change_size(amount) {
     elements = document.getElementsByTagName('*')
     p_elements = []
@@ -80,6 +86,10 @@ async function change_size(amount) {
 }
 
 
+async function change_size(size) {
+    document.documentElement.style.setProperty('--themeSize', size)
+}
+
 
 window.addEventListener('load',function(){
     /* This block is meant to tie color pickers directly to the CSS variables
@@ -94,6 +104,14 @@ window.addEventListener('load',function(){
     container.appendChild(paragraph)
     document.body.appendChild(container)
     let parent = document.getElementById('pickers');
+        if (getCookie('--showTheme')) {
+        in_value = getCookie('--showTheme')
+        parent.style.setProperty('display', in_value)
+        if (in_value === 'none') {
+            p_button = document.getElementById('picker_toggle')
+            p_button.innerHTML = '>'
+        }
+    }
     let rootStyles = getComputedStyle(document.documentElement);
     let pickers = [];
     for (let i = 0; i < color_variables.length; i++) {
@@ -136,6 +154,23 @@ window.addEventListener('load',function(){
     parent.appendChild(font_button)
     theme_font()
     parent.append(document.createElement('br'))
+    let size_input = document.createElement('input')
+    if (getCookie('--themeSize')) {
+        in_value = getCookie('--themeSize')
+        document.documentElement.style.setProperty('--themeSize', in_value)
+    } else {
+        in_value = rootStyles.getPropertyValue('--themeSize')
+        document.documentElement.style.setProperty('--themeSize', in_value)
+    }
+    size_input.setAttribute('id', '--themeSize')
+    size_input.setAttribute('value', in_value)
+    parent.appendChild(size_input)
+    let size_button = document.createElement('input')
+    size_button.setAttribute('type', 'button')
+    size_button.setAttribute('value', 'set size')
+    size_button.setAttribute('onclick', 'theme_size()')
+    parent.appendChild(size_button)
+    parent.append(document.createElement('br'))
     let save_button = document.createElement('input')
     save_button.setAttribute('type', 'button')
     save_button.setAttribute('value', 'save')
@@ -156,6 +191,8 @@ async function save_theme() {
     }
     c_value = document.getElementById('--themeFont').value
     setCookie('--themeFont', c_value, 3650)
+    c_value = document.getElementById('--themeSize').value
+    setCookie('--themeSize', c_value, 3650)
 }
 
 
@@ -164,6 +201,7 @@ async function reset_theme() {
         cookieStore.delete(color_variables[i][0])
     }
     cookieStore.delete('--themeFont')
+    cookieStore.delete('--themeSize')
 }
 
 
@@ -172,9 +210,11 @@ async function toggle_pickers() {
     p_button = document.getElementById('picker_toggle')
     if (p_display != 'none') {
         pickers.style['display'] = 'none'
+        setCookie('--showTheme', 'none', 3650)
         p_button.innerHTML = '>'
     } else {
         pickers.style['display'] = 'block'
+        setCookie('--showTheme', 'block', 3650)
         p_button.innerHTML = 'v'
     }
 }
