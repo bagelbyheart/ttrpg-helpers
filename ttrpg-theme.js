@@ -48,7 +48,8 @@ function change_font(font_name) {
             document.head.appendChild(new_font)
             document.documentElement.style.setProperty('--themeFont', "'" + font_name + "'")
       } else {
-            return null
+            console.log('unable to download font from fonts.google.com')
+            document.documentElement.style.setProperty('--themeFont', "'" + font_name + "'")
       }
 }
 
@@ -92,9 +93,9 @@ async function change_size(size) {
 
 
 window.addEventListener('load',function(){
-    /* This block is meant to tie color pickers directly to the CSS variables
-    /* above it. It creates the picker and then the corresponding event
-    /* listener which changes the page CSS. */
+    // This block is meant to tie color pickers directly to the CSS variables
+    // above it. It creates the picker and then the corresponding event
+    // listener which changes the page CSS.
     container = document.createElement('div')
     header = document.createElement('h2')
     header.innerHTML = '<span id="picker_toggle" onclick="toggle_pickers()">v</span> Theme'
@@ -113,6 +114,9 @@ window.addEventListener('load',function(){
         }
     }
     let rootStyles = getComputedStyle(document.documentElement);
+    set_theme()
+    var theme = document.documentElement.getAttribute('style').split(';')
+    theme.pop()
     let pickers = [];
     for (let i = 0; i < color_variables.length; i++) {
         let new_input = document.createElement('input')
@@ -202,6 +206,22 @@ async function reset_theme() {
     }
     cookieStore.delete('--themeFont')
     cookieStore.delete('--themeSize')
+}
+
+
+async function save_theme() {
+    localStorage.setItem('--fullTheme', document.documentElement.getAttribute('style'))
+}
+
+
+async function reset_theme() {
+    localStorage.removeItem('--fullTheme')
+}
+
+
+async function set_theme() {
+    document.documentElement.setAttribute('style', localStorage.getItem('--fullTheme'))
+    change_font(document.documentElement.style.getPropertyValue('--themeFont').replaceAll("'",""))
 }
 
 
